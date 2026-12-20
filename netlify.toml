@@ -1,17 +1,7 @@
 # Netlify ne fournit pas Flutter : on l'installe pendant le build,
 # puis on publie la version Web compilée (build/web).
 [build]
-  command = """
-    if [ -d "$NETLIFY_CACHE_DIR/flutter" ]; then
-      git -C "$NETLIFY_CACHE_DIR/flutter" fetch --depth 1 origin stable && git -C "$NETLIFY_CACHE_DIR/flutter" reset --hard FETCH_HEAD;
-    else
-      git clone https://github.com/flutter/flutter.git -b stable --depth 1 "$NETLIFY_CACHE_DIR/flutter";
-    fi
-    export PATH="$NETLIFY_CACHE_DIR/flutter/bin:$PATH"
-    flutter config --enable-web --no-analytics
-    flutter pub get
-    flutter build web --release
-  """
+  command = "bash scripts/netlify-build.sh"
   publish = "build/web"
 
 # Application monopage : toutes les routes renvoient vers index.html.
