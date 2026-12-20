@@ -1,16 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'src/pages/editor_page.dart';
+
 void main() {
-  runApp(const MainApp());
+  runApp(const CreativityApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class CreativityApp extends StatelessWidget {
+  const CreativityApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MaterialApp(
+      title: 'Creativity',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6C5CE7)),
+        scaffoldBackgroundColor: const Color(0xFFE9EDF3),
+      ),
+      home: const EditorPage(),
     );
   }
 }
