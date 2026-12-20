@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -156,7 +157,9 @@ class _EditorPageState extends State<EditorPage> {
         throw StateError('Le canvas n’est pas prêt à être exporté.');
       }
       await _platformService.sharePng(bytes);
-      _showMessage('Export PNG prêt à être partagé.');
+      _showMessage(
+        kIsWeb ? 'Export PNG téléchargé.' : 'Export PNG prêt à être partagé.',
+      );
     } on PlatformException catch (error) {
       _showMessage(error.message ?? 'Export PNG impossible.');
     } on StateError catch (error) {

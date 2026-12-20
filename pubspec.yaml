@@ -1,5 +1,5 @@
 name: creativity
-description: "Studio graphique cross-platform pour Android et iPadOS."
+description: "Studio graphique cross-platform pour Android, iPadOS et Web."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
