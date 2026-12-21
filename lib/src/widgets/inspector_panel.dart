@@ -2,8 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controllers/editor_controller.dart';
 import '../models/editor_models.dart';
+import '../theme/neon_theme.dart';
 
 const List<Color> editorColors = [
+  Color(0xFF0B0B14),
+  Color(0xFFFF2D95),
+  Color(0xFF00E5FF),
+  Color(0xFF9B5CFF),
+  Color(0xFFF2F2FA),
   Color(0xFF172033),
   Color(0xFFFFFFFF),
   Color(0xFFFF6B57),
@@ -26,16 +32,13 @@ class InspectorPanel extends StatelessWidget {
       builder: (context, _) {
         final layer = controller.selectedLayer;
         return ColoredBox(
-          color: const Color(0xFFFFFFFF),
+          color: Neon.surface,
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
               Text(
                 layer == null ? 'Document' : 'Réglages du calque',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Neon.title(18),
               ),
               const SizedBox(height: 16),
               if (layer == null)
@@ -53,7 +56,7 @@ class InspectorPanel extends StatelessWidget {
     return [
       Text(
         '${controller.document.size.width.round()} × ${controller.document.size.height.round()} px',
-        style: const TextStyle(color: Color(0xFF667085)),
+        style: const TextStyle(color: Neon.muted),
       ),
       const SizedBox(height: 20),
       const Text('Couleur d’arrière-plan'),
@@ -65,7 +68,7 @@ class InspectorPanel extends StatelessWidget {
       const SizedBox(height: 24),
       const Text(
         'Sélectionnez un élément sur le canvas pour modifier sa couleur, son texte ou sa taille.',
-        style: TextStyle(color: Color(0xFF667085), height: 1.4),
+        style: TextStyle(color: Neon.muted, height: 1.4),
       ),
     ];
   }
@@ -125,7 +128,7 @@ class InspectorPanel extends StatelessWidget {
       const SizedBox(height: 20),
       Text(
         'Taille : ${layer.size.width.round()} × ${layer.size.height.round()} px',
-        style: const TextStyle(color: Color(0xFF667085)),
+        style: const TextStyle(color: Neon.muted),
       ),
       const SizedBox(height: 16),
       Row(
@@ -154,10 +157,10 @@ class InspectorPanel extends StatelessWidget {
       const SizedBox(height: 12),
       TextButton.icon(
         onPressed: controller.deleteSelected,
-        icon: const Icon(Icons.delete_outline, color: Color(0xFFD92D20)),
+        icon: const Icon(Icons.delete_outline, color: Neon.danger),
         label: const Text(
           'Supprimer le calque',
-          style: TextStyle(color: Color(0xFFD92D20)),
+          style: TextStyle(color: Neon.danger),
         ),
       ),
     ];
@@ -188,17 +191,18 @@ class ColorSwatches extends StatelessWidget {
               onTap: () => onChanged(color),
               customBorder: const CircleBorder(),
               child: Container(
-                width: 38,
-                height: 38,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
                   color: color,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: color == selectedColor
-                        ? const Color(0xFF3984FF)
-                        : const Color(0xFFD0D5DD),
+                    color: color == selectedColor ? Neon.pink : Neon.outline,
                     width: color == selectedColor ? 3 : 1,
                   ),
+                  boxShadow: color == selectedColor
+                      ? Neon.glow(Neon.pink, strength: 0.6)
+                      : null,
                 ),
                 child: color == selectedColor
                     ? Icon(

@@ -181,7 +181,7 @@ class _EditorLayerViewState extends State<EditorLayerView> {
           child: Container(
             decoration: BoxDecoration(
               border: Border.all(
-                color: const Color(0xFF3984FF),
+                color: const Color(0xFFFF2D95),
                 width: 2 / scale,
               ),
             ),
@@ -234,7 +234,7 @@ class _EditorLayerViewState extends State<EditorLayerView> {
           color: const Color(0xFFFFFFFF),
           shape: BoxShape.circle,
           border: Border.all(
-            color: const Color(0xFF3984FF),
+            color: const Color(0xFFFF2D95),
             width: 2 / widget.coordinateScale,
           ),
           boxShadow: [

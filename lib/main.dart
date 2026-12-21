@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'src/pages/editor_page.dart';
+import 'src/theme/neon_theme.dart';
 
 void main() {
   runApp(const CreativityApp());
@@ -14,11 +15,7 @@ class CreativityApp extends StatelessWidget {
     return MaterialApp(
       title: 'Creativity',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6C5CE7)),
-        scaffoldBackgroundColor: const Color(0xFFE9EDF3),
-      ),
+      theme: Neon.theme(),
       home: const EditorPage(),
     );
   }

@@ -6,6 +6,9 @@ import '../controllers/editor_controller.dart';
 import '../models/editor_models.dart';
 import '../models/editor_templates.dart';
 import '../services/editor_platform_service.dart';
+import '../services/mistral_service.dart';
+import '../theme/neon_theme.dart';
+import '../widgets/ai_assistant_sheet.dart';
 import '../widgets/editor_canvas.dart';
 import '../widgets/inspector_panel.dart';
 import '../widgets/layers_panel.dart';
@@ -22,6 +25,7 @@ class _EditorPageState extends State<EditorPage> {
   final GlobalKey<EditorCanvasState> _canvasKey = GlobalKey();
   late final EditorPlatformService _platformService;
   late final EditorController _controller;
+  final MistralService _mistral = MistralService();
   bool _isExporting = false;
   bool _isImporting = false;
 
@@ -35,6 +39,7 @@ class _EditorPageState extends State<EditorPage> {
   @override
   void dispose() {
     _controller.dispose();
+    _mistral.dispose();
     super.dispose();
   }
 
@@ -57,6 +62,7 @@ class _EditorPageState extends State<EditorPage> {
               onAddImage: _importImage,
               onShowTemplates: _showTemplates,
               onShowLayers: _showLayers,
+              onShowAssistant: _showAssistant,
             );
             final canvas = EditorCanvas(
               key: _canvasKey,
@@ -65,7 +71,27 @@ class _EditorPageState extends State<EditorPage> {
             );
             return Scaffold(
               appBar: AppBar(
-                title: const Text('Creativity'),
+                titleSpacing: 16,
+                title: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: Neon.pink,
+                        shape: BoxShape.circle,
+                        boxShadow: Neon.glow(Neon.pink),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    const Text('Creativity'),
+                  ],
+                ),
+                bottom: const PreferredSize(
+                  preferredSize: Size.fromHeight(1),
+                  child: _NeonLine(),
+                ),
                 actions: [
                   IconButton(
                     tooltip: 'Nouveau document',
@@ -93,7 +119,7 @@ class _EditorPageState extends State<EditorPage> {
                     ? Row(
                         children: [
                           tools,
-                          const VerticalDivider(width: 1),
+                          const _NeonLine(vertical: true),
                           Expanded(child: canvas),
                           const VerticalDivider(width: 1),
                           SizedBox(
@@ -115,13 +141,17 @@ class _EditorPageState extends State<EditorPage> {
                           ),
                         ],
                       )
-                    : Column(
-                        children: [
-                          Expanded(child: canvas),
-                          tools,
-                        ],
-                      ),
+                    : canvas,
               ),
+              bottomNavigationBar: wide
+                  ? null
+                  : SafeArea(
+                      top: false,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [const _NeonLine(), tools],
+                      ),
+                    ),
               floatingActionButton: wide
                   ? null
                   : FloatingActionButton.extended(
@@ -229,6 +259,29 @@ class _EditorPageState extends State<EditorPage> {
     );
   }
 
+  Future<void> _showAssistant() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) {
+        return SafeArea(
+          child: SizedBox(
+            height: MediaQuery.sizeOf(context).height * 0.86,
+            child: AiAssistantSheet(
+              controller: _controller,
+              service: _mistral,
+              onApplied: () {
+                Navigator.pop(context);
+                _showMessage('Proposition de Mistral appliquée.');
+              },
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _showInspector() async {
     await showModalBottomSheet<void>(
       context: context,
@@ -263,6 +316,7 @@ class _EditorTools extends StatelessWidget {
     required this.onAddImage,
     required this.onShowTemplates,
     required this.onShowLayers,
+    required this.onShowAssistant,
   });
 
   final Axis axis;
@@ -273,10 +327,12 @@ class _EditorTools extends StatelessWidget {
   final VoidCallback onAddImage;
   final VoidCallback onShowTemplates;
   final VoidCallback onShowLayers;
+  final VoidCallback onShowAssistant;
 
   @override
   Widget build(BuildContext context) {
     final items = [
+      _ToolItem('Mistral', Icons.auto_awesome, onShowAssistant, accent: true),
       _ToolItem('Texte', Icons.text_fields, onAddText),
       _ToolItem('Rectangle', Icons.crop_square, onAddRectangle),
       _ToolItem('Ellipse', Icons.circle_outlined, onAddEllipse),
@@ -286,9 +342,9 @@ class _EditorTools extends StatelessWidget {
     ];
     final vertical = axis == Axis.vertical;
     return Container(
-      width: vertical ? 88 : null,
-      height: vertical ? null : 88,
-      color: const Color(0xFFFFFFFF),
+      width: vertical ? 92 : null,
+      height: vertical ? null : 84,
+      color: Neon.surface,
       child: ListView.builder(
         scrollDirection: axis,
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
@@ -303,11 +359,38 @@ class _EditorTools extends StatelessWidget {
 }
 
 class _ToolItem {
-  const _ToolItem(this.label, this.icon, this.onTap);
+  const _ToolItem(this.label, this.icon, this.onTap, {this.accent = false});
 
   final String label;
   final IconData icon;
   final VoidCallback onTap;
+  final bool accent;
+}
+
+/// Fin filet lumineux rose → cyan qui sépare les zones.
+class _NeonLine extends StatelessWidget {
+  const _NeonLine({this.vertical = false});
+
+  final bool vertical;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: vertical ? 1 : double.infinity,
+      height: vertical ? double.infinity : 1,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: vertical ? Alignment.topCenter : Alignment.centerLeft,
+          end: vertical ? Alignment.bottomCenter : Alignment.centerRight,
+          colors: [
+            Neon.pink.withValues(alpha: 0.8),
+            Neon.violet.withValues(alpha: 0.5),
+            Neon.cyan.withValues(alpha: 0.8),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _ToolButton extends StatelessWidget {
@@ -318,27 +401,56 @@ class _ToolButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = item.accent ? Neon.pink : Neon.cyan;
     return Padding(
       padding: const EdgeInsets.all(3),
-      child: InkWell(
-        onTap: enabled ? item.onTap : null,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          width: 72,
-          height: 68,
-          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 7),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(item.icon, size: 23),
-              const SizedBox(height: 4),
-              Text(
-                item.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11),
+      child: Tooltip(
+        message: item.label,
+        child: InkWell(
+          onTap: enabled ? item.onTap : null,
+          borderRadius: BorderRadius.circular(14),
+          splashColor: color.withValues(alpha: 0.2),
+          child: Opacity(
+            opacity: enabled ? 1 : 0.4,
+            child: SizedBox(
+              width: 70,
+              height: 70,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: item.accent
+                          ? Neon.pink.withValues(alpha: 0.16)
+                          : Neon.background,
+                      border: Border.all(
+                        color: color.withValues(alpha: item.accent ? 0.9 : 0.35),
+                      ),
+                      boxShadow: item.accent
+                          ? Neon.glow(Neon.pink, strength: 0.6)
+                          : null,
+                    ),
+                    child: Icon(item.icon, size: 22, color: color),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    item.label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: item.accent ? Neon.pink : Neon.text,
+                      fontWeight: item.accent
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
