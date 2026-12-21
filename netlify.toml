@@ -14,6 +14,10 @@
   """
   publish = "build/web"
 
+# Relais vers l'API Mistral (clé dans la variable MISTRAL_API_KEY).
+[functions]
+  directory = "netlify/functions"
+
 # Application monopage : toutes les routes renvoient vers index.html.
 [[redirects]]
   from = "/*"

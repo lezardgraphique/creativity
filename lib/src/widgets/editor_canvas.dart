@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controllers/editor_controller.dart';
 import '../models/editor_models.dart';
+import '../theme/neon_theme.dart';
 import 'document_content.dart';
 
 class EditorCanvas extends StatefulWidget {
@@ -75,7 +76,7 @@ class EditorCanvasState extends State<EditorCanvas> {
           children: [
             Positioned.fill(
               child: ColoredBox(
-                color: const Color(0xFFE9EDF3),
+                color: Neon.background,
                 child: InteractiveViewer(
                   transformationController: _transformationController,
                   minScale: 1,
@@ -91,15 +92,9 @@ class EditorCanvasState extends State<EditorCanvas> {
                     child: Container(
                       width: document.size.width * scale,
                       height: document.size.height * scale,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFFFFFFF),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Color(0x24000000),
-                            blurRadius: 24,
-                            offset: Offset(0, 8),
-                          ),
-                        ],
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFFFFF),
+                        boxShadow: Neon.glow(Neon.violet, strength: 0.7),
                       ),
                       child: FittedBox(
                         fit: BoxFit.fill,
@@ -132,23 +127,27 @@ class EditorCanvasState extends State<EditorCanvas> {
               right: 12,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: const Color(0xE6FFFFFF),
+                  color: Neon.surface.withValues(alpha: 0.92),
                   borderRadius: BorderRadius.circular(24),
-                  boxShadow: const [
-                    BoxShadow(color: Color(0x1F000000), blurRadius: 12),
-                  ],
+                  border: Border.all(color: Neon.outline),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(left: 12),
-                      child: Text('${_zoom.toStringAsFixed(1)}×'),
+                      child: Text(
+                        '${_zoom.toStringAsFixed(1)}×',
+                        style: const TextStyle(color: Neon.cyan),
+                      ),
                     ),
                     IconButton(
                       tooltip: 'Réinitialiser le zoom',
                       onPressed: () => setState(_resetZoom),
-                      icon: const Icon(Icons.fit_screen_outlined),
+                      icon: const Icon(
+                        Icons.fit_screen_outlined,
+                        color: Neon.cyan,
+                      ),
                     ),
                   ],
                 ),

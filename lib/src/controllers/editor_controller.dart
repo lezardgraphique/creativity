@@ -187,13 +187,16 @@ class EditorController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void applyTemplate(EditorTemplate template) {
-    final updatedLayers = template.document.layers
+  void applyTemplate(EditorTemplate template) => applyDocument(template.document);
+
+  /// Remplace le document (modèle ou proposition de l'assistant).
+  void applyDocument(EditorDocument document) {
+    final updatedLayers = document.layers
         .map((layer) => layer.copyWith(id: _createId()))
         .toList();
     _document = EditorDocument(
-      size: template.document.size,
-      backgroundColor: template.document.backgroundColor,
+      size: document.size,
+      backgroundColor: document.backgroundColor,
       layers: List.unmodifiable(updatedLayers),
     );
     _selectedLayerId = null;

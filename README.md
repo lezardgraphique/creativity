@@ -43,6 +43,20 @@ flutter build web --release
 
 La signature Android de release et les certificats Apple doivent être configurés avant une distribution hors test. Le build Web est généré dans `build/web`.
 
+## Assistant Mistral
+
+Le bouton **Mistral** de la barre d’outils ouvre un assistant qui peut :
+
+- composer un visuel complet (fond et calques modifiables) à partir d’une description ;
+- réécrire le calque texte sélectionné (plus court, plus percutant, autre langue…).
+
+L’appli n’appelle jamais Mistral directement : elle passe par la fonction Netlify `netlify/functions/mistral.mjs`, qui garde la clé côté serveur. Pour l’activer, ajouter dans Netlify (*Project configuration › Environment variables*) :
+
+- `MISTRAL_API_KEY` : clé créée sur console.mistral.ai ;
+- `MISTRAL_MODEL` (facultatif) : modèle à utiliser, `mistral-small-latest` par défaut.
+
+Sans clé, l’assistant affiche un message indiquant qu’il n’est pas encore configuré.
+
 ## Organisation
 
 - `lib/src/models/` : documents, calques et modèles.

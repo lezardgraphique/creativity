@@ -163,5 +163,52 @@ abstract final class EditorTemplates {
     ),
   );
 
-  static const all = [blank, post, story, presentation];
+  static const neon = EditorTemplate(
+    id: 'neon',
+    name: 'Nuit néon',
+    description: 'Fond nuit et lettres lumineuses rose et cyan.',
+    document: EditorDocument(
+      backgroundColor: Color(0xFF0B0B14),
+      layers: [
+        EditorLayer(
+          id: 'neon-halo',
+          type: EditorLayerType.ellipse,
+          name: 'Halo violet',
+          position: Offset(540, 60),
+          size: Size(480, 480),
+          color: Color(0xFF9B5CFF),
+        ),
+        EditorLayer(
+          id: 'neon-frame',
+          type: EditorLayerType.rectangle,
+          name: 'Trait rose',
+          position: Offset(80, 220),
+          size: Size(200, 14),
+          color: Color(0xFFFF2D95),
+        ),
+        EditorLayer(
+          id: 'neon-title',
+          type: EditorLayerType.text,
+          name: 'Titre',
+          position: Offset(72, 300),
+          size: Size(936, 300),
+          text: 'NUIT\nNÉON',
+          fontSize: 132,
+          color: Color(0xFFFF2D95),
+        ),
+        EditorLayer(
+          id: 'neon-subtitle',
+          type: EditorLayerType.text,
+          name: 'Sous-titre',
+          position: Offset(76, 800),
+          size: Size(860, 100),
+          text: 'VENDREDI · 22 H · ENTRÉE LIBRE',
+          fontSize: 40,
+          color: Color(0xFF00E5FF),
+        ),
+      ],
+    ),
+  );
+
+  static const all = [blank, neon, post, story, presentation];
 }
