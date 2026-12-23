@@ -5,6 +5,7 @@ import '../models/editor_models.dart';
 import '../models/editor_templates.dart';
 import '../theme/neon_theme.dart';
 import 'document_content.dart';
+import 'neon_signature.dart';
 
 class TemplateGallery extends StatelessWidget {
   const TemplateGallery({super.key, required this.controller, this.onSelected});
@@ -48,6 +49,8 @@ class TemplateGallery extends StatelessWidget {
                     ),
                 ],
               ),
+              const SizedBox(height: 16),
+              const Center(child: NeonSignature()),
             ],
           ),
         );

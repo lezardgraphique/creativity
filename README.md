@@ -1,5 +1,7 @@
 # Creativity
 
+[![Fait avec ❤️, bienveillance & un brin de néon](https://img.shields.io/badge/Fait_avec-%E2%9D%A4%EF%B8%8F%2C_bienveillance_%26_un_brin_de_n%C3%A9on-FF2D95?style=flat-square&labelColor=0D0221)](https://github.com/lezardgraphique)
+
 MVP de studio graphique cross-platform écrit en Flutter pour Android, iPadOS 15+ et Web. Le projet est une interface originale inspirée par les éditeurs par calques et les modèles créatifs, sans réutiliser le code ou les ressources d’Affinity ou de Canva.
 
 ## Fonctionnalités

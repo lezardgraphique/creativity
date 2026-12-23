@@ -12,6 +12,7 @@ import '../widgets/ai_assistant_sheet.dart';
 import '../widgets/editor_canvas.dart';
 import '../widgets/inspector_panel.dart';
 import '../widgets/layers_panel.dart';
+import '../widgets/neon_signature.dart';
 import '../widgets/template_gallery.dart';
 
 class EditorPage extends StatefulWidget {
@@ -136,6 +137,8 @@ class _EditorPageState extends State<EditorPage> {
                                 Expanded(
                                   child: LayersPanel(controller: _controller),
                                 ),
+                                const Divider(height: 1),
+                                const NeonSignature(),
                               ],
                             ),
                           ),
